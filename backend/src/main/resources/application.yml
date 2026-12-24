@@ -1,0 +1,32 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: moyu-blog
+  datasource:
+    url: ${BLOG_DB_URL:jdbc:mysql://127.0.0.1:3306/blog_cms?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${BLOG_DB_USERNAME:blog_app}
+    password: ${BLOG_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+    show-sql: false
+  jackson:
+    default-property-inclusion: non_null
+
+blog:
+  jwt:
+    secret: "${BLOG_JWT_SECRET}"
+    expiration-ms: 604800000
+  seed:
+    admin-username: ${BLOG_ADMIN_USERNAME:admin}
+    admin-email: ${BLOG_ADMIN_EMAIL:admin@moyu.local}
+    admin-password: "${BLOG_ADMIN_PASSWORD}"

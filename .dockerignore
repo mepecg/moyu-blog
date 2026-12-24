@@ -1,0 +1,15 @@
+**/node_modules
+**/target
+frontend/dist
+.git
+.gitignore
+.idea
+.vscode
+*.log
+*.tmp
+.env
+.env.*
+**/application-local.yml
+docs
+README.md
+compose.yaml

@@ -1,0 +1,26 @@
+# 生产环境配置：所有敏感值都必须由部署平台的环境变量提供，不提供默认密钥。
+# 启用方式：SPRING_PROFILES_ACTIVE=prod
+server:
+  forward-headers-strategy: framework
+
+spring:
+  datasource:
+    url: ${BLOG_DB_URL}
+    username: ${BLOG_DB_USERNAME}
+    password: ${BLOG_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${BLOG_DB_POOL_SIZE:5}
+      minimum-idle: ${BLOG_DB_MIN_IDLE:1}
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      # 首次部署由 Hibernate 建表；后续可按需通过 BLOG_DDL_AUTO=validate 收紧。
+      ddl-auto: ${BLOG_DDL_AUTO:update}
+
+blog:
+  jwt:
+    secret: ${BLOG_JWT_SECRET}
+  seed:
+    admin-username: ${BLOG_ADMIN_USERNAME:admin}
+    admin-email: ${BLOG_ADMIN_EMAIL:admin@moyu.local}
+    admin-password: ${BLOG_ADMIN_PASSWORD}
